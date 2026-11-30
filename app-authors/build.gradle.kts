@@ -34,6 +34,7 @@ dependencies {
     runtimeOnly("org.flywaydb:flyway-database-postgresql:13.12.2")
     //service Discovery
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
+    implementation("io.smallrye.stork:stork-service-discovery-static-list")
 
 }
 
