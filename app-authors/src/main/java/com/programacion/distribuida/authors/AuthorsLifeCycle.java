@@ -2,7 +2,9 @@ package com.programacion.distribuida.authors;
 
 import io.quarkus.runtime.ShutdownEvent;
 import io.quarkus.runtime.StartupEvent;
+import io.smallrye.common.net.Inet;
 import io.vertx.core.Vertx;//uso de core no multyni
+import io.vertx.ext.consul.CheckOptions;
 import io.vertx.ext.consul.ConsulClient;
 import io.vertx.ext.consul.ConsulClientOptions;
 import io.vertx.ext.consul.ServiceOptions;
@@ -11,6 +13,8 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.event.Observes;
 import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
+
+import java.net.InetAddress;
 
 @ApplicationScoped
 public class AuthorsLifeCycle {
@@ -32,11 +36,14 @@ public class AuthorsLifeCycle {
     @ConfigProperty(name = "app.name")
     String appName;
 
+    @Inject
+    @ConfigProperty(name = "app.title")
+    String apptitle;
 
     String ServiceId;
     @PostConstruct
-    public void constuct() {
-        String ipAddress = "127.0.0.1";
+    public void constuct() throws Exception {
+        String ipAddress = InetAddress.getLocalHost().getHostName();
         ServiceId = "%s-%s:%d".formatted(appName, ipAddress, appPort);
     }
 
@@ -47,13 +54,22 @@ public class AuthorsLifeCycle {
                     .setHost(consulHost)
                     .setPort(consulPort);
             ConsulClient client = ConsulClient.create(vertx, options);
+            String ipAddress = InetAddress.getLocalHost().getHostName();
+            var checkUrl = "http://%s:%d/ping".formatted(ipAddress,appPort);
+
+            var checkOptions = new CheckOptions()
+                    .setHttp(checkUrl)
+                    .setInterval("10s")
+                    .setDeregisterAfter("10s");
+
 
 
             ServiceOptions serviceOptions = new ServiceOptions()
-                    .setName(appName)
+                    .setName(apptitle)
                     .setId(ServiceId)
-                    .setAddress("127.0.0.1")
-                    .setPort(appPort);
+                    .setAddress(ipAddress)
+                    .setPort(appPort)
+                    .setCheckOptions(checkOptions);
 
             client.registerService(serviceOptions)
                     .onSuccess(i -> System.out.println("Service registered with Consul: " + ServiceId))

@@ -39,36 +39,36 @@ public class BookRest {
         return bookRespository.findByIsbn(isbn);
     }
 
-    @GET
-    @Path("/test")
-    public String test(){
-        Stork stork = Stork.getInstance();
-        //-- imprimir el contenido del registro de stork
-        Map<String, Service> services = stork.getServices();
-
-        services.forEach((name,service)->{
-            System.out.println("-------------------------");
-            System.out.println("Service: " + name);
-            System.out.println("Service: " + service);
-            service.getInstances()
-                    .subscribe()
-                    .with(list->{
-                        for (var it: list) {
-                            System.out.println("Instance: " + it+":"+it.getPort());
-                        }
-                    });
-        });
-
-        Service service = stork.getService("app-authors");
-        List<ServiceInstance> instances = service.getInstances().await().indefinitely();
-
-        ServiceInstance serviceInstance = service.getLoadBalancer()
-                .selectServiceInstance(instances);
-
-        System.out.println("Selected instance: " + serviceInstance.getHost() + ":" + serviceInstance.getPort());
-
-        return "Test";
-    }
+//    @GET
+//    @Path("/test")
+//    public String test(){
+//        Stork stork = Stork.getInstance();
+//        //-- imprimir el contenido del registro de stork
+//        Map<String, Service> services = stork.getServices();
+//
+//        services.forEach((name,service)->{
+//            System.out.println("-------------------------");
+//            System.out.println("Service: " + name);
+//            System.out.println("Service: " + service);
+//            service.getInstances()
+//                    .subscribe()
+//                    .with(list->{
+//                        for (var it: list) {
+//                            System.out.println("Instance: " + it+":"+it.getPort());
+//                        }
+//                    });
+//        });
+//
+//        Service service = stork.getService("app-authors");
+//        List<ServiceInstance> instances = service.getInstances().await().indefinitely();
+//
+//        ServiceInstance serviceInstance = service.getLoadBalancer()
+//                .selectServiceInstance(instances);
+//
+//        System.out.println("Selected instance: " + serviceInstance.getHost() + ":" + serviceInstance.getPort());
+//
+//        return "Test";
+//    }
 
 
 
