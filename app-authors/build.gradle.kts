@@ -33,7 +33,6 @@ dependencies {
     implementation("io.quarkus:quarkus-flyway")
     runtimeOnly("org.flywaydb:flyway-database-postgresql:13.12.2")
     //service Discovery
-    //service Discovery
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
 
     //load balancer
