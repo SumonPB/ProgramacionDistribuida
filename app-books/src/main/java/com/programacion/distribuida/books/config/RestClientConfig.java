@@ -1,11 +1,6 @@
-package com.progamacion.distribuida.books.config;
+package com.programacion.distribuida.books.config;
 
-import com.progamacion.distribuida.books.clients.AuthorRestClient;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.enterprise.inject.Produces;
-import jakarta.inject.Inject;
-import org.eclipse.microprofile.config.inject.ConfigProperty;
-import org.eclipse.microprofile.rest.client.RestClientBuilder;
 
 @ApplicationScoped
 public class RestClientConfig {

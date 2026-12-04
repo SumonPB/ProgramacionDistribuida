@@ -1,6 +1,6 @@
-package com.progamacion.distribuida.books.clients;
+package com.programacion.distribuida.books.clients;
 
-import com.progamacion.distribuida.books.dtos.AuthorDto;
+import com.programacion.distribuida.books.dtos.AuthorDto;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;

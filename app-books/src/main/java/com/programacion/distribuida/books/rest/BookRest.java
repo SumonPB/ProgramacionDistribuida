@@ -1,20 +1,13 @@
-package com.progamacion.distribuida.books.rest;
+package com.programacion.distribuida.books.rest;
 
-import com.progamacion.distribuida.books.db.Book;
-import com.progamacion.distribuida.books.dtos.BookDto;
-import com.progamacion.distribuida.books.repo.BookRespository;
-import com.progamacion.distribuida.books.services.impl.BoockServiceImpl;
-import com.progamacion.distribuida.books.services.interfaces.BookService;
-import io.smallrye.stork.Stork;
-import io.smallrye.stork.api.Service;
-import io.smallrye.stork.api.ServiceInstance;
+import com.programacion.distribuida.books.dtos.BookDto;
+import com.programacion.distribuida.books.services.impl.BoockServiceImpl;
+import com.programacion.distribuida.books.services.interfaces.BookService;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
-import jakarta.ws.rs.core.Response;
 
 import java.util.List;
-import java.util.Map;
 
 @Path("/books")
 @Produces(MediaType.APPLICATION_JSON)

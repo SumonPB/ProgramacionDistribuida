@@ -1,11 +1,11 @@
-package com.progamacion.distribuida.books.services.impl;
+package com.programacion.distribuida.books.services.impl;
 
-import com.progamacion.distribuida.books.clients.AuthorRestClient;
-import com.progamacion.distribuida.books.db.Book;
-import com.progamacion.distribuida.books.dtos.AuthorDto;
-import com.progamacion.distribuida.books.dtos.BookDto;
-import com.progamacion.distribuida.books.repo.BookRespository;
-import com.progamacion.distribuida.books.services.interfaces.BookService;
+import com.programacion.distribuida.books.clients.AuthorRestClient;
+import com.programacion.distribuida.books.db.Book;
+import com.programacion.distribuida.books.dtos.AuthorDto;
+import com.programacion.distribuida.books.dtos.BookDto;
+import com.programacion.distribuida.books.repo.BookRespository;
+import com.programacion.distribuida.books.services.interfaces.BookService;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;

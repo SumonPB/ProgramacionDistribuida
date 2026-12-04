@@ -1,4 +1,4 @@
-package com.progamacion.distribuida.books.db;
+package com.programacion.distribuida.books.db;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

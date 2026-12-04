@@ -1,4 +1,4 @@
-package com.progamacion.distribuida.books.dtos;
+package com.programacion.distribuida.books.dtos;
 
 import lombok.*;
 

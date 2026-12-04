@@ -1,13 +1,13 @@
-package com.progamacion.distribuida.books.dtos;
+package com.programacion.distribuida.books.dtos;
 
+import com.programacion.distribuida.books.db.Book;
 import lombok.*;
 
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * DTO for {@link com.progamacion.distribuida.books.db.Book}
+ * DTO for {@link Book}
  */
 @Setter
 @Getter

@@ -33,9 +33,15 @@ dependencies {
     implementation("io.quarkus:quarkus-flyway")
     runtimeOnly("org.flywaydb:flyway-database-postgresql:13.12.2")
     //service Discovery
+    //service Discovery
     implementation("io.smallrye.reactive:smallrye-mutiny-vertx-consul-client")
-    implementation("io.smallrye.stork:stork-service-discovery-consul")
 
+    //load balancer
+    implementation("io.quarkus:quarkus-smallrye-stork")
+    implementation("io.smallrye.stork:stork-service-discovery-consul")
+    //implementation("io.smallrye.stork:smallrye-stork-service-discovery-static-list")
+    //jackson
+    implementation("io.quarkus:quarkus-jackson")
 }
 
 tasks.withType<JavaCompile> {

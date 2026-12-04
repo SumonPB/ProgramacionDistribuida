@@ -1,6 +1,6 @@
-package com.progamacion.distribuida.books.services.interfaces;
+package com.programacion.distribuida.books.services.interfaces;
 
-import com.progamacion.distribuida.books.dtos.BookDto;
+import com.programacion.distribuida.books.dtos.BookDto;
 
 import java.util.List;
 

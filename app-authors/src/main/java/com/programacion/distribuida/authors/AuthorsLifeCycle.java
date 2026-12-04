@@ -65,7 +65,7 @@ public class AuthorsLifeCycle {
 
 
             ServiceOptions serviceOptions = new ServiceOptions()
-                    .setName(apptitle)
+                    .setName(appName)
                     .setId(ServiceId)
                     .setAddress(ipAddress)
                     .setPort(appPort)

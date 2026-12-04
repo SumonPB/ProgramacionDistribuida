@@ -1,4 +1,4 @@
-package com.progamacion.distribuida.books.db;
+package com.programacion.distribuida.books.db;
 
 import jakarta.json.bind.annotation.JsonbTransient;
 import jakarta.persistence.*;
