@@ -1,5 +1,5 @@
 services:
-  web03:
+  books-db:
     image: postgres
     container_name: postgres_db
     restart: always
