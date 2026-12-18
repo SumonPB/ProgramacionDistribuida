@@ -15,6 +15,7 @@ import jakarta.inject.Inject;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 import java.net.InetAddress;
+import java.util.List;
 
 @ApplicationScoped
 public class AuthorsLifeCycle {
@@ -61,6 +62,12 @@ public class AuthorsLifeCycle {
                     .setHttp(checkUrl)
                     .setInterval("10s")
                     .setDeregisterAfter("10s");
+            var tags = List.of(
+                    "traefik.enable=true",
+                    "traefik.http.routers.router-app-authors.rule=PathPrefix(`/app-authors`)",
+                    "traefik.http.routers.router-app-authors.middlewares=middleware-authors-stripprefix",
+                    "traefik.http.middlewares.middleware-authors-stripprefix.stripprefix.prefixes=/app-authors"
+            );
 
 
 
@@ -69,7 +76,8 @@ public class AuthorsLifeCycle {
                     .setId(ServiceId)
                     .setAddress(ipAddress)
                     .setPort(appPort)
-                    .setCheckOptions(checkOptions);
+                    .setCheckOptions(checkOptions)
+                    .setTags(tags);
 
             client.registerService(serviceOptions)
                     .onSuccess(i -> System.out.println("Service registered with Consul: " + ServiceId))

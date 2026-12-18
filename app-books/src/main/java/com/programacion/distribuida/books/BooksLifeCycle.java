@@ -14,6 +14,7 @@
     import org.eclipse.microprofile.config.inject.ConfigProperty;
 
     import java.net.InetAddress;
+    import java.util.List;
 
     @ApplicationScoped
     public class BooksLifeCycle {
@@ -65,6 +66,12 @@
                         .setInterval("10s")
                         .setDeregisterAfter("10s");
 
+                var tags = List.of(
+                        "traefik.enable=true",
+                        "traefik.http.routers.router-app-books.rule=PathPrefix(`/app-books`)",
+                        "traefik.http.routers.router-app-books.middlewares=middleware-books-stripprefix",
+                        "traefik.http.middlewares.middleware-books-stripprefix.stripprefix.prefixes=/app-books"
+                );
 
 
                 ServiceOptions serviceOptions = new ServiceOptions()
@@ -72,7 +79,8 @@
                         .setId(ServiceId)
                         .setAddress(ipAddress)
                         .setCheckOptions(checkOptions)
-                        .setPort(appPort);
+                        .setPort(appPort)
+                        .setTags(tags);
 
                 client.registerService(serviceOptions)
                         .onSuccess(i -> System.out.println("Service registered with Consul: " + ServiceId))

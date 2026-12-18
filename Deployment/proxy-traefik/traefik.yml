@@ -8,3 +8,10 @@ entryPoints:
     address: ":7070"
   traefik:
     address: ":8888"
+providers:
+  file:
+    filename: /etc/traefik/dynamic_conf.yml
+    watch: true
+  consulCatalog:
+    endpoint:
+      address: "consul:8500"
